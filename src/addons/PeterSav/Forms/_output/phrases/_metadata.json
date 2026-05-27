@@ -1,0 +1,20 @@
+{
+  "admin_navigation.petersav_forms.txt": {
+    "global_cache": false,
+    "version_id": 1000010,
+    "version_string": "1.0.0 Alpha",
+    "hash": "6450242531912981c3683cae88a32a66"
+  },
+  "admin_navigation.petersav_forms_list.txt": {
+    "global_cache": false,
+    "version_id": 1000010,
+    "version_string": "1.0.0 Alpha",
+    "hash": "9781ef2ce9086f360046a086dc08ea01"
+  },
+  "admin_permission.manage_forms_and_apps.txt": {
+    "global_cache": false,
+    "version_id": 1000010,
+    "version_string": "1.0.0 Alpha",
+    "hash": "d48c53b553410e691341146324b94b5a"
+  }
+}

@@ -1,0 +1,44 @@
+<xf:title>{$form.name}</xf:title>
+
+<xf:if is="{$form.above_form_html}">
+    {$form.above_form_html|raw}
+</xf:if>
+
+<div class="block-container">
+    <div class="block-body">
+        <xf:form action="{{ link('forms/submit', $form) }}" ajax="true" class="block" data-xf-init="attachment-manager"
+                 data-force-flash-message="true">
+            <input type="hidden" name="form_id" value="{$form.id}"/>
+            <xf:foreach loop="$form.form_fields" key="$fieldID" value="$field">
+                <xf:if is="$field.type == 'textfield'">
+                    <xf:textboxrow rowclass="formRow--noColon" label="{$field.title}" name="response[{$fieldID}]"
+                                   value="{$fieldValues.{$fieldID}}"
+                                   hint="{{$field.required ? '<i>Required</i>' : ''}}">
+                        <xf:explain>{$field.description|raw}</xf:explain>
+                    </xf:textboxrow>
+                    <xf:elseif is="$field.type == 'WYSIWYG'"/>
+                    <xf:editorrow
+                            name="response[{$fieldID}]"
+                            value="{$fieldValues.{$fieldID}}"
+                            rowclass="formRow--noColon"
+                            label="{$field.title}"
+                            hint="{{$field.required ? '<i>Required</i>' : ''}}">
+                        <xf:explain>{$field.description|raw}</xf:explain>
+                    </xf:editorrow>
+                    <xf:elseif is="$field.type == 'combobox'"/>
+                    <xf:selectrow name="response[{$fieldID}]" label="{$field.title}"
+                                  value="{$fieldValues.{$fieldID}}"
+                                  explain="{$field.description|raw}"
+                                  hint="{{$field.required ? '<i>Required</i>' : ''}}">
+                        <xf:option value="unselected" selected="{{ !$fieldValues.{$fieldID} }}"
+                                   hidden="true"></xf:option>
+                        <xf:foreach loop="$field.options" key="$optionId" value="$option">
+                            <xf:option value="{$optionId}">{$option}</xf:option>
+                        </xf:foreach>
+                    </xf:selectrow>
+                </xf:if>
+            </xf:foreach>
+            <xf:submitrow icon="write" submit="{$form.thread_button_text}" sticky="false"/>
+        </xf:form>
+    </div>
+</div>

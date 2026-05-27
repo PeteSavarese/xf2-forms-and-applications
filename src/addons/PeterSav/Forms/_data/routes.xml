@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<routes>
+  <route route_type="admin" route_prefix="forms" format=":int&lt;id&gt;/" controller="PeterSav\Forms:Form" context="petersav_forms_list"/>
+  <route route_type="public" route_prefix="forms" format=":str_int&lt;title,id&gt;/" controller="PeterSav\Forms:Index"/>
+</routes>

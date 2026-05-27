@@ -1,0 +1,11 @@
+{
+    "parent_navigation_id": "petersav_forms",
+    "display_order": 100,
+    "link": "forms",
+    "icon": "",
+    "admin_permission_id": "",
+    "debug_only": false,
+    "development_only": false,
+    "super_admin_only": false,
+    "hide_no_children": false
+}

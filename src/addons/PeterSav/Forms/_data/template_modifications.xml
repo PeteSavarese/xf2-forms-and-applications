@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template_modifications>
+  <modification type="public" template="forum_view" modification_key="petersav_forms_replace_createthread" description="Replaces 'Post thread' with specified text if a form is posted in node" execution_order="10" enabled="1" action="str_replace">
+    <find><![CDATA[	<xf:button href="{{ link('forums/post-thread', $forum) }}" class="button--cta" icon="write" rel="nofollow">
+		{{ $forum.TypeHandler.getTypeActionPhrase('cta') ?: phrase('post_thread') }}
+	</xf:button>]]></find>
+    <replace><![CDATA[	<xf:callback class="\PeterSav\Forms\Helpers" method="getNodeCreateButton" params="[]">{$forum.node_id}</xf:callback>]]></replace>
+  </modification>
+  <modification type="public" template="forum_view" modification_key="tkgmod_forms_postthread_text" description="Replaces 'Post thread' with specified text if a form is posted in node" execution_order="10" enabled="1" action="str_replace">
+    <find><![CDATA[	<xf:button href="{{ link('forums/post-thread', $forum) }}" class="button--cta" icon="write">
+		{{ phrase('post_thread') }}
+	</xf:button>]]></find>
+    <replace><![CDATA[<xf:callback class="\PeterSav\Forms\Helpers" method="getNodeCreateButton" params="[]">{$forum.node_id}</xf:callback>]]></replace>
+  </modification>
+</template_modifications>

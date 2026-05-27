@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<admin_permission>
+  <admin_permission admin_permission_id="manage_forms_and_apps" display_order="0"/>
+</admin_permission>

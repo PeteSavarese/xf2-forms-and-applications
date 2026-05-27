@@ -1,0 +1,22 @@
+{
+    "admin/petersav_forms_edit.html": {
+        "version_id": 1000100,
+        "version_string": "1.1.0",
+        "hash": "dd122cb7334f4a50934bfe2a719aa57b"
+    },
+    "admin/petersav_forms_list.html": {
+        "version_id": 1000100,
+        "version_string": "1.1.0",
+        "hash": "6e90eb7ca60e4e81553f9e5cf8d44782"
+    },
+    "admin/petersav_forms_sort_fields.html": {
+        "version_id": 1000010,
+        "version_string": "1.0.0 Alpha",
+        "hash": "36d583a2c3847db5892e4fcf2a24cc0f"
+    },
+    "public/petersav_forms_fill.html": {
+        "version_id": 1000100,
+        "version_string": "1.1.0",
+        "hash": "543a8e53e1231a5775e023dfa5805816"
+    }
+}

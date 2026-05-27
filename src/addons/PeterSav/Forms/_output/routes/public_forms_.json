@@ -1,0 +1,11 @@
+{
+    "route_type": "public",
+    "route_prefix": "forms",
+    "sub_name": "",
+    "format": ":str_int<title,id>/",
+    "build_class": "",
+    "build_method": "",
+    "controller": "PeterSav\\Forms:Index",
+    "context": "",
+    "action_prefix": ""
+}

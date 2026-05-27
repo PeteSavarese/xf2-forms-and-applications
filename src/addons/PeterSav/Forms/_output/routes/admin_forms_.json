@@ -1,0 +1,11 @@
+{
+    "route_type": "admin",
+    "route_prefix": "forms",
+    "sub_name": "",
+    "format": ":int<id>/",
+    "build_class": "",
+    "build_method": "",
+    "controller": "PeterSav\\Forms:Form",
+    "context": "petersav_forms_list",
+    "action_prefix": ""
+}

@@ -1,0 +1,25 @@
+<xf:title>Forms</xf:title>
+
+<xf:pageaction>
+    <xf:button href="{{ link('forms/add') }}" icon="add">Add form</xf:button>
+</xf:pageaction>
+
+<xf:if is="$forms is not empty">
+    <div class="block-container">
+        <div class="block-body">
+            <xf:datalist>
+                <xf:foreach loop="$forms" value="$form">
+                    <xf:datarow label="{$form.name}"
+                                hint="{$form.id}"
+                                href="{{ link('forms/edit', $form) }}"
+                                delete="{{ link('forms/delete', $form) }}"/>
+                </xf:foreach>
+            </xf:datalist>
+        </div>
+        <div class="block-footer">
+            <span class="block-footer-counter">{{ display_totals($forms) }}</span>
+        </div>
+    </div>
+    <xf:else/>
+    <div class="blockMessage">No forms have been created yet.</div>
+</xf:if>

@@ -1,0 +1,13 @@
+{
+  "legacy_addon_id": "",
+  "title": "Forms and Applications",
+  "description": "Allows for structured thread creation for certain forum sections",
+  "version_id": 1000200,
+  "version_string": "1.2.0",
+  "dev": "Pete",
+  "dev_url": "https://petersav.com/",
+  "faq_url": "",
+  "extra_urls": [],
+  "require": [],
+  "icon": "fa-list"
+}

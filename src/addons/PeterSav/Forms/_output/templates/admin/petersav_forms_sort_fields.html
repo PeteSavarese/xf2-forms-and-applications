@@ -1,0 +1,25 @@
+<xf:title>Sort fields: {$form.name}</xf:title>
+
+<xf:macro id="public:nestable_macros::setup" />
+
+<xf:form action="{{ link('forms/sort-fields', $form) }}" class="block" ajax="true">
+	<div class="block-container">
+		<div class="block-body">
+			<div class="nestable-container" data-xf-init="nestable" data-max-depth="1">
+				<ol class="nestable-list">
+					<xf:foreach loop="$form.Fields" value="$field">
+						<li class="nestable-item" data-id="{$field.field_id}">
+							<div class="nestable-handle" aria-label="{{ phrase('drag_handle')|for_attr }}">↕</div>
+							<div class="nestable-content">
+								<strong>{$field.title}</strong>
+								<span class="nestable-label nestable-label--smallest" dir="auto">{$field.field_key}</span>
+							</div>
+						</li>
+					</xf:foreach>
+				</ol>
+				<xf:hiddenval name="fields" value="" />
+			</div>
+		</div>
+		<xf:submitrow icon="save" rowtype="simple" />
+	</div>
+</xf:form>

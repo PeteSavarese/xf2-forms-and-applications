@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<phrases>
+  <phrase title="admin_navigation.petersav_forms" version_id="1000010" version_string="1.0.0 Alpha"><![CDATA[Forms]]></phrase>
+  <phrase title="admin_navigation.petersav_forms_list" version_id="1000010" version_string="1.0.0 Alpha"><![CDATA[Manage Forms]]></phrase>
+  <phrase title="admin_permission.manage_forms_and_apps" version_id="1000010" version_string="1.0.0 Alpha"><![CDATA[Manage forms and applications]]></phrase>
+</phrases>

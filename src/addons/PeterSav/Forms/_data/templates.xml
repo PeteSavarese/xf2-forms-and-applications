@@ -1,0 +1,464 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+  <template type="admin" title="petersav_forms_edit" version_id="1000010" version_string="1.0.0 Alpha"><![CDATA[<xf:if is="$form.isInsert()">
+	<xf:title>Add form</xf:title>
+<xf:else />
+	<xf:title>Edit form: {$form.name}</xf:title>
+</xf:if>
+
+<xf:form action="{{ link('forms/save', $form) }}" ajax="true" class="block">
+	<div class="block-container">
+		<div class="block-body">
+			<xf:textboxrow name="name" value="{$form.name}"
+				label="Name" />
+
+			<xf:textboxrow name="thread_title" value="{$form.thread_title}"
+				label="Thread title"
+				explain="Use &#123;$username&#125; for the submitting user's name. Use &#123;$response_FIELDKEY&#125; to insert a field's response (based on its key)." />
+
+			<xf:formrow rowtype="input" label="Destination forum">
+				<ul class="inputList">
+					<li>
+						<xf:select name="destination" value="{{ $form.destination ?: 0 }}" size="7" id="js-destination">
+							<xf:option value="0" selected="{{ !$form.destination }}">{{ phrase('(none)') }}</xf:option>
+							<xf:foreach loop="$nodeTree.getFlattened(0)" value="$treeEntry">
+								<xf:option value="{$treeEntry.record.node_id}"
+									disabled="{{ $treeEntry.record.node_type_id != 'Forum' }}"
+									label="{{ repeat('&nbsp;&nbsp;', $treeEntry.depth)|raw }} {$treeEntry.record.title}" />
+							</xf:foreach>
+						</xf:select>
+					</li>
+				</ul>
+			</xf:formrow>
+
+			<xf:textboxrow name="thread_button_text" value="{$form.thread_button_text}"
+				label="Submit button text" />
+
+			<xf:textarearow name="above_form_html" value="{$form.above_form_html}"
+				label="HTML above form"
+				class="codeEditor"
+				data-lang="html" />
+
+			<xf:checkboxrow>
+				<xf:option name="active" value="1" selected="{$form.active}">Active</xf:option>
+			</xf:checkboxrow>
+
+			<xf:formrow label="Fields"
+				explain="Add, edit, reorder, or remove fields. Field keys must be unique. Drag the handle to reorder. Use &#123;$response_FIELDKEY&#125; in the thread title to insert a response.">
+				<div id="psFormsFieldEditor">
+					<div class="js-fieldList">
+					<xf:set var="$i" value="0" />
+					<xf:foreach loop="$form.form_fields" key="$fieldKey" value="$field">
+						<div class="block-container js-fieldRow u-marginBottom" style="margin-top:10px;">
+							<div class="block-body">
+								<div class="block-row">
+									<div class="inputGroup">
+										<span class="inputGroup-text">Key</span>
+										<xf:textbox name="fields[{$i}][field_key]" value="{$fieldKey}" />
+									</div>
+								</div>
+
+								<div class="block-row">
+									<div class="inputGroup">
+										<span class="inputGroup-text">Type</span>
+										<xf:select name="fields[{$i}][type]" value="{$field.type}" class="js-fieldType">
+											<xf:option value="textfield">Text</xf:option>
+											<xf:option value="WYSIWYG">WYSIWYG</xf:option>
+											<xf:option value="combobox">Dropdown</xf:option>
+										</xf:select>
+									</div>
+								</div>
+
+								<div class="block-row">
+									<div class="inputGroup">
+										<span class="inputGroup-text">Title</span>
+										<xf:textbox name="fields[{$i}][title]" value="{$field.title}" />
+									</div>
+								</div>
+
+								<div class="block-row">
+									<xf:textarea name="fields[{$i}][description]" value="{$field.description}" autosize="true" />
+								</div>
+
+								<div class="block-row">
+									<div class="inputGroup">
+										<span class="inputGroup-text">Auto-fill PHP</span>
+										<xf:textbox name="fields[{$i}][auto_fill_php_callback]" value="{$field.auto_fill_php_callback}" placeholder="Class::method" />
+										<span class="inputGroup-text">Auto-fill Template Func</span>
+										<xf:textbox name="fields[{$i}][auto_fill_template_func]" value="{$field.auto_fill_template_func}" placeholder="function_name" />
+									</div>
+								</div>
+
+								<div class="block-row">
+									<div class="inputGroup">
+										<xf:checkbox>
+											<xf:option name="fields[{$i}][required]" value="1" selected="{$field.required}">Required</xf:option>
+										</xf:checkbox>
+										<span class="inputGroup-splitter"></span>
+										<a class="button button--link js-fieldDelete" role="button" tabindex="0">Delete</a>
+									</div>
+								</div>
+
+								<div class="block-row js-fieldOptions">
+									<div class="u-muted u-marginBottom">Dropdown options</div>
+									<div class="js-optionsList">
+										<xf:set var="$j" value="0" />
+										<xf:foreach loop="$field.options" key="$optValue" value="$optLabel">
+											<div class="inputGroup js-optionRow">
+												<span class="inputGroup-text">Value</span>
+												<xf:textbox name="fields[{$i}][options][{$j}][value]" value="{$optValue}" />
+												<span class="inputGroup-text">Label</span>
+												<xf:textbox name="fields[{$i}][options][{$j}][label]" value="{$optLabel}" />
+												<span class="inputGroup-splitter"></span>
+												<a class="button button--link js-optionDelete" role="button" tabindex="0">Remove</a>
+											</div>
+											<xf:set var="$j" value="{{$j + 1}}" />
+										</xf:foreach>
+									</div>
+									<div class="u-marginTop">
+										<a class="button button--link js-optionAdd" role="button" tabindex="0">Add option</a>
+									</div>
+								</div>
+							</div>
+						</div>
+						<xf:set var="$i" value="{{$i + 1}}" />
+					</xf:foreach>
+					</div>
+
+					<div class="block-row">
+						<div class="buttonGroup">
+							<xf:button href="{{ link('forms/sort-fields', $form) }}" icon="sort" overlay="true" />
+							<a class="button" id="psFormsAddField" role="button" tabindex="0">Add field</a>
+						</div>
+					</div>
+				</div>
+			</xf:formrow>
+		</div>
+		<xf:submitrow sticky="true" icon="save" />
+	</div>
+</xf:form>
+
+<template id="psFormsFieldTemplate">
+	<div class="block-container js-fieldRow u-marginBottom">
+		<div class="block-body">
+			<div class="block-row">
+				<div class="inputGroup">
+					<span class="inputGroup-text">Key</span>
+					<xf:textbox name="fields[0][field_key]" value="" />
+				</div>
+			</div>
+
+			<div class="block-row">
+				<div class="inputGroup">
+					<span class="inputGroup-text">Type</span>
+					<xf:select name="fields[0][type]" value="textfield" class="js-fieldType">
+						<xf:option value="textfield">Text</xf:option>
+						<xf:option value="WYSIWYG">WYSIWYG</xf:option>
+						<xf:option value="combobox">Dropdown</xf:option>
+					</xf:select>
+				</div>
+			</div>
+
+			<div class="block-row">
+				<div class="inputGroup">
+					<span class="inputGroup-text">Title</span>
+					<xf:textbox name="fields[0][title]" value="" />
+				</div>
+			</div>
+
+			<div class="block-row">
+				<xf:textarea name="fields[0][description]" value="" autosize="true" />
+			</div>
+
+			<div class="block-row">
+				<div class="inputGroup">
+					<span class="inputGroup-text">Auto-fill PHP</span>
+					<xf:textbox name="fields[0][auto_fill_php_callback]" value="" placeholder="Class::method" />
+					<span class="inputGroup-text">Auto-fill Template Func</span>
+					<xf:textbox name="fields[0][auto_fill_template_func]" value="" placeholder="function_name" />
+				</div>
+			</div>
+
+			<div class="block-row">
+				<div class="inputGroup">
+					<xf:checkbox>
+						<xf:option name="fields[0][required]" value="1" selected="0">Required</xf:option>
+					</xf:checkbox>
+					<span class="inputGroup-splitter"></span>
+					<a class="button button--link js-fieldDelete" role="button" tabindex="0">Delete</a>
+				</div>
+			</div>
+
+			<div class="block-row js-fieldOptions" style="display: none;">
+				<div class="u-muted u-marginBottom">Dropdown options</div>
+				<div class="js-optionsList"></div>
+				<div class="u-marginTop">
+					<a class="button button--link js-optionAdd" role="button" tabindex="0">Add option</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</template>
+
+<template id="psFormsOptionTemplate">
+	<div class="inputGroup js-optionRow">
+		<span class="inputGroup-text">Value</span>
+		<xf:textbox name="fields[0][options][0][value]" value="" class="input--inline" />
+		<span class="inputGroup-text">Label</span>
+		<xf:textbox name="fields[0][options][0][label]" value="" class="input--inline" />
+		<span class="inputGroup-splitter"></span>
+		<a class="button button--link js-optionDelete" role="button" tabindex="0">Remove</a>
+	</div>
+</template>
+
+<xf:js>
+(function() {
+	var editor = document.getElementById('psFormsFieldEditor');
+	var fieldList = editor ? editor.querySelector('.js-fieldList') : null;
+	var addFieldBtn = document.getElementById('psFormsAddField');
+	var fieldTemplate = document.getElementById('psFormsFieldTemplate');
+	var optionTemplate = document.getElementById('psFormsOptionTemplate');
+	var form = editor ? editor.closest('form') : null;
+
+	if (!editor || !fieldList || !addFieldBtn || !fieldTemplate || !optionTemplate)
+	{
+		return;
+	}
+
+	function matches(el, selector)
+	{
+		return el && (el.matches ? el.matches(selector) : el.msMatchesSelector(selector));
+	}
+
+	function renumberOptions(fieldRow)
+	{
+		var optionRows = fieldRow.querySelectorAll('.js-optionRow');
+		for (var i = 0; i < optionRows.length; i++)
+		{
+			var optRow = optionRows[i];
+			var inputs = optRow.querySelectorAll('[name]');
+			for (var j = 0; j < inputs.length; j++)
+			{
+				inputs[j].name = inputs[j].name.replace(/\[options\]\[\d+\]/, '[options][' + i + ']');
+			}
+		}
+	}
+
+	function updateOptionsVisibility(fieldRow)
+	{
+		var typeSel = fieldRow.querySelector('.js-fieldType');
+		var optionsBox = fieldRow.querySelector('.js-fieldOptions');
+		if (!typeSel || !optionsBox)
+		{
+			return;
+		}
+		optionsBox.style.display = (typeSel.value === 'combobox') ? '' : 'none';
+	}
+
+	function renumberFields()
+	{
+		var fieldRows = fieldList.querySelectorAll('.js-fieldRow');
+		for (var i = 0; i < fieldRows.length; i++)
+		{
+			var row = fieldRows[i];
+			var named = row.querySelectorAll('[name]');
+			for (var j = 0; j < named.length; j++)
+			{
+				named[j].name = named[j].name.replace(/fields\[\d+\]/, 'fields[' + i + ']');
+			}
+			renumberOptions(row);
+			updateOptionsVisibility(row);
+		}
+	}
+
+	function cloneTemplate(tpl)
+	{
+		if (tpl.content && tpl.content.firstElementChild)
+		{
+			return tpl.content.firstElementChild.cloneNode(true);
+		}
+		var wrapper = document.createElement('div');
+		wrapper.innerHTML = tpl.innerHTML;
+		return wrapper.firstElementChild;
+	}
+
+	function addField()
+	{
+		var newRow = cloneTemplate(fieldTemplate);
+		fieldList.appendChild(newRow);
+		renumberFields();
+	}
+
+	function addOption(fieldRow)
+	{
+		var optionsList = fieldRow.querySelector('.js-optionsList');
+		if (!optionsList)
+		{
+			return;
+		}
+		var optRow = cloneTemplate(optionTemplate);
+		optionsList.appendChild(optRow);
+		renumberFields();
+	}
+
+	addFieldBtn.addEventListener('click', function(e) {
+		e.preventDefault();
+		addField();
+	});
+
+	if (form)
+	{
+		form.addEventListener('submit', function() {
+			renumberFields();
+		});
+	}
+
+	editor.addEventListener('click', function(e) {
+		var target = e.target;
+
+		if (matches(target, '.js-fieldDelete'))
+		{
+			e.preventDefault();
+			var rowDel = target.closest('.js-fieldRow');
+			if (rowDel)
+			{
+				rowDel.parentNode.removeChild(rowDel);
+				renumberFields();
+			}
+		}
+		else if (matches(target, '.js-optionAdd'))
+		{
+			e.preventDefault();
+			var fieldRow = target.closest('.js-fieldRow');
+			if (fieldRow)
+			{
+				addOption(fieldRow);
+			}
+		}
+		else if (matches(target, '.js-optionDelete'))
+		{
+			e.preventDefault();
+			var optRow = target.closest('.js-optionRow');
+			if (optRow)
+			{
+				var fieldRow2 = target.closest('.js-fieldRow');
+				optRow.parentNode.removeChild(optRow);
+				if (fieldRow2)
+				{
+					renumberFields();
+				}
+			}
+		}
+	});
+
+	editor.addEventListener('change', function(e) {
+		var target = e.target;
+		if (matches(target, '.js-fieldType'))
+		{
+			var row = target.closest('.js-fieldRow');
+			if (row)
+			{
+				updateOptionsVisibility(row);
+			}
+		}
+	});
+
+	// Initial state
+	renumberFields();
+})();
+</xf:js>
+]]></template>
+  <template type="admin" title="petersav_forms_list" version_id="1000010" version_string="1.0.0 Alpha"><![CDATA[<xf:title>Forms</xf:title>
+
+<xf:pageaction>
+	<xf:button href="{{ link('forms/add') }}" icon="add">Add form</xf:button>
+</xf:pageaction>
+
+<xf:if is="$forms is not empty">
+	<div class="block-container">
+		<div class="block-body">
+			<xf:datalist>
+				<xf:foreach loop="$forms" value="$form">
+					<xf:datarow label="{$form.name}"
+						hint="{$form.id}"
+						href="{{ link('forms/edit', $form) }}"
+						delete="{{ link('forms/delete', $form) }}" />
+				</xf:foreach>
+			</xf:datalist>
+		</div>
+		<div class="block-footer">
+			<span class="block-footer-counter">{{ display_totals($forms) }}</span>
+		</div>
+	</div>
+<xf:else />
+	<div class="blockMessage">No forms have been created yet.</div>
+</xf:if>
+]]></template>
+  <template type="admin" title="petersav_forms_sort_fields" version_id="1000010" version_string="1.0.0 Alpha"><![CDATA[<xf:title>Sort fields: {$form.name}</xf:title>
+
+<xf:macro id="public:nestable_macros::setup" />
+
+<xf:form action="{{ link('forms/sort-fields', $form) }}" class="block" ajax="true">
+	<div class="block-container">
+		<div class="block-body">
+			<div class="nestable-container" data-xf-init="nestable" data-max-depth="1">
+				<ol class="nestable-list">
+					<xf:foreach loop="$form.Fields" value="$field">
+						<li class="nestable-item" data-id="{$field.field_id}">
+							<div class="nestable-handle" aria-label="{{ phrase('drag_handle')|for_attr }}">↕</div>
+							<div class="nestable-content">
+								<strong>{$field.title}</strong>
+								<span class="nestable-label nestable-label--smallest" dir="auto">{$field.field_key}</span>
+							</div>
+						</li>
+					</xf:foreach>
+				</ol>
+				<xf:hiddenval name="fields" value="" />
+			</div>
+		</div>
+		<xf:submitrow icon="save" rowtype="simple" />
+	</div>
+</xf:form>
+]]></template>
+  <template type="public" title="petersav_forms_fill" version_id="1000010" version_string="1.0.0 Alpha"><![CDATA[<xf:title>{$form.name}</xf:title>
+
+<xf:if is="{$form.above_form_html}">
+	{$form.above_form_html|raw}
+</xf:if>
+
+<div class="block-container">
+	<div class="block-body">
+		<xf:form action="{{ link('forms/submit', $form) }}" ajax="true" class="block" data-xf-init="attachment-manager" data-force-flash-message="true">
+			<input type="hidden" name="form_id" value="{$form.id}" />
+			<xf:foreach loop="$form.form_fields" key="$fieldID" value="$field">
+				<xf:if is="$field.type == 'textfield'">
+					<xf:textboxrow rowclass="formRow--noColon" label="{$field.title}" name="response[{$fieldID}]"
+						value="{$fieldValues.{$fieldID}}"
+						hint="{{$field.required ? '<i>Required</i>' : ''}}">
+						<xf:explain>{$field.description|raw}</xf:explain>
+					</xf:textboxrow>
+				<xf:elseif is="$field.type == 'WYSIWYG'" />
+					<xf:editorrow
+						name="response[{$fieldID}]"
+						value="{$fieldValues.{$fieldID}}"
+						rowclass="formRow--noColon"
+						label="{$field.title}"
+						hint="{{$field.required ? '<i>Required</i>' : ''}}">
+						<xf:explain>{$field.description|raw}</xf:explain>
+					</xf:editorrow>
+				<xf:elseif is="$field.type == 'combobox'" />
+					<xf:selectrow name="response[{$fieldID}]" label="{$field.title}"
+						value="{$fieldValues.{$fieldID}}"
+						explain="{$field.description|raw}" hint="{{$field.required ? '<i>Required</i>' : ''}}">
+						<xf:option value="unselected" selected="{{ !$fieldValues.{$fieldID} }}" hidden="true"></xf:option>
+						<xf:foreach loop="$field.options" key="$optionId" value="$option">
+							<xf:option value="{$optionId}">{$option}</xf:option>
+						</xf:foreach>
+					</xf:selectrow>
+				</xf:if>
+			</xf:foreach>
+			<xf:submitrow icon="write" submit="{$form.thread_button_text}" sticky="false" />
+		</xf:form>
+	</div>
+</div>]]></template>
+</templates>

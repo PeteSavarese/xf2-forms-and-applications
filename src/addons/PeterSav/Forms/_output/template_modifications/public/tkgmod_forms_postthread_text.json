@@ -1,0 +1,9 @@
+{
+    "template": "forum_view",
+    "description": "Replaces 'Post thread' with specified text if a form is posted in node",
+    "execution_order": 10,
+    "enabled": true,
+    "action": "str_replace",
+    "find": "\t<xf:button href=\"{{ link('forums/post-thread', $forum) }}\" class=\"button--cta\" icon=\"write\">\n\t\t{{ phrase('post_thread') }}\n\t</xf:button>",
+    "replace": "<xf:callback class=\"\\PeterSav\\Forms\\Helpers\" method=\"getNodeCreateButton\" params=\"[]\">{$forum.node_id}</xf:callback>"
+}
